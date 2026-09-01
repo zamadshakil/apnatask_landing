@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ApnaTask">
+  <rect width="64" height="64" rx="14" fill="#082F2C"/>
+  <path d="M14 48L30.5 18C31.5 16.2 34.2 16.2 35.2 18L51 48" fill="none" stroke="#F7F4EC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="23" cy="13" r="4" fill="#F7F4EC"/>
+  <circle cx="43" cy="13" r="4" fill="#F7F4EC"/>
+  <path d="M28 48V39C28 36.2 30.2 34 33 34C35.8 34 38 36.2 38 39V48Z" fill="#F7F4EC"/>
+</svg>

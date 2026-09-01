@@ -1,0 +1,39 @@
+name: Landing quality gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ${{ matrix.site_environment }} build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        site_environment: [preview, production]
+    env:
+      NEXT_PUBLIC_SITE_ENV: ${{ matrix.site_environment }}
+      NEXT_PUBLIC_SITE_URL: https://apnatask.zamdevai.com
+      NEXT_PUBLIC_APP_URL: https://app.apnatask.pk
+      NEXT_PUBLIC_APP_LIVE: "false"
+      NEXT_PUBLIC_LEGAL_STATUS: draft
+      EXPECTED_SITE_ORIGIN: https://apnatask.zamdevai.com
+      EXPECTED_APP_ORIGIN: https://app.apnatask.pk
+      EXPECT_APP_LIVE: "false"
+      SMOKE_EXPECT_INDEXING: ${{ matrix.site_environment }}
+      SMOKE_EXPECT_LEGAL_APPROVED: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check

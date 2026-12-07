@@ -61,7 +61,7 @@ export const infoPages: Record<MarketingLocale, Record<InfoSlug, InfoPageCopy>> 
       eyebrow: "Account controls",
       draft: "The in-app deletion control must be verified before store submission. Until then, support handles test-account requests.",
       sections: [
-        { title: "Request deletion", paragraphs: ["Use Account → Privacy → Delete account in the ApnaTask app when available. For a pre-launch test account, email privacy@apnatask.pk from the phone/account owner’s contact channel and ask for account deletion."], bullets: ["Do not include your password, OTP, CNIC images, or payment credentials.", "Support may ask for a safe account-ownership check."] },
+        { title: "Request deletion", paragraphs: ["When the option is available, open Account in ApnaTask, select Privacy, and choose Delete account. For a pre-launch test account, email privacy@apnatask.pk from the phone/account owner’s contact channel and ask for account deletion."], bullets: ["Do not include your password, OTP, CNIC images, or payment credentials.", "Support may ask for a safe account-ownership check."] },
         { title: "What deletion covers", paragraphs: ["ApnaTask removes or de-identifies profile information and data that is no longer required to operate, secure, or legally account for the service. Some transaction, fraud, dispute, tax, safety, or audit records may be retained for an approved period where required."] },
         { title: "Provider and KYC records", paragraphs: ["Raw KYC documents follow a separate, legally approved retention and deletion workflow. Access remains restricted and logged while any required hold applies."] },
       ], back: "Back to ApnaTask", alternate: "Roman Urdu",
@@ -72,7 +72,7 @@ export const infoPages: Record<MarketingLocale, Record<InfoSlug, InfoPageCopy>> 
       eyebrow: "Support",
       draft: "Pre-launch support information. Public email and in-app support must be verified before launch.",
       sections: [
-        { title: "Use in-app support first", paragraphs: ["An in-app ticket can attach the correct account and task context without putting private information into ordinary email. Open Account → Support and choose the relevant task when that flow is available."] },
+        { title: "Use in-app support first", paragraphs: ["An in-app ticket can attach the correct account and task context without putting private information into ordinary email. When available, open Support from Account and choose the relevant task."] },
         { title: "Pre-launch contact", paragraphs: ["For current preview or testing issues, email support@apnatask.pk. For privacy and account-deletion requests, email privacy@apnatask.pk."], bullets: ["Never email an OTP, password, full payment credential, or CNIC image.", "Include only the minimum details needed to identify the issue."] },
         { title: "Emergencies", paragraphs: ["ApnaTask support is not an emergency line. For immediate safety, medical, fire, gas, or electrical danger, contact the appropriate emergency service directly."] },
       ], back: "Back to ApnaTask", alternate: "Roman Urdu",
@@ -122,7 +122,7 @@ export const infoPages: Record<MarketingLocale, Record<InfoSlug, InfoPageCopy>> 
       eyebrow: "Account controls",
       draft: "Store submission se pehle in-app deletion control verify hona zaroori hai. Filhal support test-account requests handle karti hai.",
       sections: [
-        { title: "Deletion request", paragraphs: ["Available hone par app mein Account → Privacy → Delete account use karein. Pre-launch test account ke liye privacy@apnatask.pk ko account owner ke contact channel se email karein."], bullets: ["Password, OTP, CNIC image ya payment credential na bhejein.", "Support safe ownership check mang sakti hai."] },
+        { title: "Deletion request", paragraphs: ["Option available ho to app mein Account kholein, Privacy mein jayein aur Delete account chunein. Pre-launch test account ke liye privacy@apnatask.pk ko account owner ke contact channel se email karein."], bullets: ["Password, OTP, CNIC image ya payment credential na bhejein.", "Support safe ownership check mang sakti hai."] },
         { title: "Deletion mein kya shamil hai", paragraphs: ["Profile information aur woh data remove ya de-identify hota hai jo service, security ya legal accounting ke liye zaroori nahi. Transaction, fraud, dispute, tax, safety ya audit records approved period tak reh sakte hain."] },
         { title: "Provider aur KYC records", paragraphs: ["Raw KYC documents separate, legally approved retention aur deletion workflow follow karte hain. Required hold ke dauran access restricted aur logged rehta hai."] },
       ], back: "ApnaTask par wapas", alternate: "English",
@@ -133,7 +133,7 @@ export const infoPages: Record<MarketingLocale, Record<InfoSlug, InfoPageCopy>> 
       eyebrow: "Support",
       draft: "Pre-launch support information. Public email aur in-app support ko launch se pehle verify karna zaroori hai.",
       sections: [
-        { title: "Pehle in-app support", paragraphs: ["In-app ticket sahi account aur task context attach kar sakti hai, private maloomat ko ordinary email mein daale baghair. Flow available hone par Account → Support kholein."] },
+        { title: "Pehle in-app support", paragraphs: ["In-app ticket sahi account aur task context attach kar sakti hai, private maloomat ko ordinary email mein daale baghair. Option available ho to Account mein Support kholein aur apna task chunein."] },
         { title: "Pre-launch contact", paragraphs: ["Preview ya testing issue ke liye support@apnatask.pk email karein. Privacy aur account deletion ke liye privacy@apnatask.pk use karein."], bullets: ["OTP, password, full payment credential ya CNIC image kabhi email na karein.", "Sirf issue samajhne ke liye minimum details dein."] },
         { title: "Emergencies", paragraphs: ["ApnaTask support emergency line nahi. Immediate safety, medical, fire, gas ya electrical danger mein relevant emergency service se direct contact karein."] },
       ], back: "ApnaTask par wapas", alternate: "English",

@@ -1,3 +1,4 @@
+import { ActionLink } from "./ActionLink";
 import { BrandLogo } from "@/components/BrandLogo";
 import type { MarketingLocale } from "@/content/marketing";
 
@@ -47,7 +48,7 @@ export function ComingSoonPage({ locale }: { locale: MarketingLocale }) {
         <BrandLogo homeHref={home} homeLabel={content.homeLabel} />
         <nav className="header-nav" aria-label={locale === "en" ? "Page navigation" : "Page navigation aur language"}>
           <a className="language-link" href={content.alternate}>{content.language}</a>
-          <a className="button button-small button-dark" href={home}>{content.back}</a>
+          <ActionLink className="button button-small button-dark" href={home}>{content.back}</ActionLink>
         </nav>
       </header>
       <main className="info-main" id="content">
@@ -63,7 +64,7 @@ export function ComingSoonPage({ locale }: { locale: MarketingLocale }) {
             {content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </section>
           <div className="contact-actions">
-            <a className="button button-primary" href={home}>{content.back}</a>
+            <ActionLink className="button button-primary" href={home}>{content.back}</ActionLink>
           </div>
         </div>
       </main>

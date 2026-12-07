@@ -1,6 +1,6 @@
+import { ActionLink } from "./ActionLink";
 import { BrandLogo } from "@/components/BrandLogo";
-import { ServiceIcon, StepPreview, TrustIcon } from "@/components/LandingSectionVisuals";
-import { ProductPreview } from "@/components/ProductPreview";
+import { ServiceIcon, StepPreview, TrustIcon, UiIcon } from "@/components/LandingSectionVisuals";
 import { ProviderPreview } from "@/components/ProviderPreview";
 import type { MarketingContent } from "@/content/marketing";
 import Image from "next/image";
@@ -11,7 +11,10 @@ export function MarketingPage({ copy }: { copy: MarketingContent }) {
   // Keep launch CTAs useful before the authenticated app has a verified public origin.
   // Once that deployment is healthy, one environment flag hands every CTA to the app.
   const customerUrl = appIsLive ? `${appUrl}/?intent=customer` : `${romanPrefix}/coming-soon?intent=customer`;
+  const postUrl = appIsLive ? `${appUrl}/?intent=post` : customerUrl;
   const providerUrl = appIsLive ? `${appUrl}/?intent=provider` : `${romanPrefix}/coming-soon?intent=provider`;
+  const serviceUrl = (slug: string) => appIsLive ? `${postUrl}&service=${encodeURIComponent(slug)}` : postUrl;
+  const quickServices = copy.categories.items.filter(({ slug }) => ["plumbing", "electrical", "ac-repair"].includes(slug));
   const isEnglish = copy.locale === "en";
   const homeLabel = isEnglish ? "ApnaTask home" : "ApnaTask home par wapas";
   const structuredData = {
@@ -32,45 +35,68 @@ export function MarketingPage({ copy }: { copy: MarketingContent }) {
           <a href="#trust">{copy.nav.trust}</a>
           <a href="#for-providers">{copy.nav.providers}</a>
           <a className="language-link" href={copy.alternatePath} hrefLang={copy.locale === "en" ? "ur-Latn-PK" : "en-PK"}>{copy.alternateLabel}</a>
-          <a className="button button-small button-dark" href={customerUrl}>{copy.nav.open}</a>
+          <ActionLink className="button button-small button-dark" href={customerUrl}>{copy.nav.open}</ActionLink>
         </nav>
       </header>
 
       <main id="content">
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow"><span aria-hidden="true">●</span> {copy.hero.eyebrow}</p>
-            <h1>{copy.hero.lines.map((line) => <span key={line}>{line}</span>)}</h1>
+            <p className="hero-location"><UiIcon name="pin" />{copy.hero.location}</p>
+            <h1>{copy.hero.title}</h1>
             <p className="hero-lede">{copy.hero.body}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href={customerUrl}>{copy.hero.customerCta} <span aria-hidden="true">→</span></a>
-              <a className="button button-quiet" href={providerUrl}>{copy.hero.providerCta}</a>
+              <ActionLink className="button button-primary" href={postUrl}>{copy.hero.customerCta} <UiIcon name="arrow" /></ActionLink>
+              <a className="button button-quiet" href="#services">{copy.hero.browseCta}</a>
             </div>
-            <ul className="hero-trust" aria-label={isEnglish ? "ApnaTask product principles" : "ApnaTask ke bunyadi usool"}>
-              {copy.hero.trust.map((item) => <li key={item}>{item}</li>)}
-            </ul>
+            <div className="hero-services">
+              <p id="hero-services-label">{copy.hero.servicesLabel}</p>
+              <ul aria-labelledby="hero-services-label">
+                {quickServices.map((service) => <li key={service.slug}>
+                  <ActionLink href={serviceUrl(service.slug)} className="service-shortcut">
+                    <ServiceIcon name={service.icon} />{service.name}
+                  </ActionLink>
+                </li>)}
+              </ul>
+            </div>
           </div>
-          <ProductPreview copy={copy.preview} />
+          <figure className="hero-photo">
+            <Image src="/photos/kitchen-tap.jpg" alt={copy.hero.photoAlt} fill sizes="(max-width: 760px) 94vw, (max-width: 1240px) 49vw, 600px" preload />
+            <figcaption>
+              <div className="photo-example">
+                <div className="photo-example-heading">
+                  <span className="photo-example-icon" aria-hidden="true"><ServiceIcon name="plumbing" /></span>
+                  <div><small>{copy.hero.exampleLabel}</small><strong>{copy.hero.exampleTask}</strong></div>
+                </div>
+                <ul className="photo-example-offers" aria-label={copy.hero.exampleLabel}>
+                  {copy.hero.exampleOffers.map((offer) => <li key={offer.price}>
+                    <strong>{offer.price}</strong>
+                    <span><UiIcon name="clock" />{offer.arrival}</span>
+                  </li>)}
+                </ul>
+              </div>
+            </figcaption>
+          </figure>
         </section>
 
-        <section className="promise-strip" aria-label={isEnglish ? "ApnaTask promise" : "ApnaTask ka wada"}>
-          <p>{copy.promise.line}</p>
-          {copy.promise.points.map((point) => <span key={point}>{point}</span>)}
-        </section>
+        <ul className="hero-trust" aria-label={isEnglish ? "How booking works" : "Booking ka tareeqa"}>
+          {copy.hero.trust.map((item, index) => <li key={item}><UiIcon name={(["lock", "pin", "cash"] as const)[index]} />{item}</li>)}
+        </ul>
 
         <section className="section how-section" id="how-it-works" aria-labelledby="how-title">
           <div className="section-heading split-heading">
-            <div><p className="section-eyebrow">{copy.how.eyebrow}</p><h2 id="how-title">{copy.how.title}</h2></div>
-            <div><p>{copy.how.body}</p><a className="text-link" href={customerUrl}>{copy.how.cta} <span aria-hidden="true">→</span></a></div>
+            <h2 id="how-title">{copy.how.title}</h2>
+            <div><p>{copy.how.body}</p><a className="text-link" href={postUrl}>{copy.how.cta} <UiIcon name="arrow" /></a></div>
           </div>
           <ol className="steps-grid">
             {copy.how.steps.map((step, index) => (
               <li key={step.number}>
                 <article className="step-card">
-                  <div className="step-card-top"><span className="step-number">{step.number}</span><span className="step-stage">{step.stage}</span></div>
+                  <span className="step-stage-icon"><UiIcon name={(["clipboard", "pin", "compare"] as const)[index]} /></span>
                   <StepPreview index={index} step={step} />
                   <div className="step-card-copy"><h3>{step.title}</h3><p>{step.body}</p></div>
                 </article>
+                {index < copy.how.steps.length - 1 && <span className="step-connector"><UiIcon name="arrow" /></span>}
               </li>
             ))}
           </ol>
@@ -78,40 +104,39 @@ export function MarketingPage({ copy }: { copy: MarketingContent }) {
 
         <section className="section categories-section" id="services" aria-labelledby="services-title">
           <div className="section-heading compact-heading">
-            <p className="section-eyebrow">{copy.categories.eyebrow}</p>
             <h2 id="services-title">{copy.categories.title}</h2>
             <p>{copy.categories.body}</p>
           </div>
-          <a className="category-intent" href={customerUrl}>
-            <span className="category-intent-icon" aria-hidden="true"><i /></span>
-            <span className="category-intent-copy"><small>{copy.categories.promptLabel}</small><strong>{copy.categories.promptExample}</strong></span>
-            <span className="category-intent-action">{copy.categories.promptCta}<i aria-hidden="true">→</i></span>
-          </a>
           <div className="category-grid">
             {copy.categories.items.map((category) => (
-              <a className="category-card" href={customerUrl} key={category.slug} aria-label={`${category.name}: ${copy.categories.promptCta}`}>
+              <ActionLink className="category-card" href={serviceUrl(category.slug)} key={category.slug}>
                 <span className="category-glyph" aria-hidden="true"><ServiceIcon name={category.icon} /></span>
                 <span><strong>{category.name}</strong><small>{category.hint}</small></span>
-                <span className="category-arrow" aria-hidden="true">→</span>
-              </a>
+                <span className="category-arrow"><UiIcon name="arrow" /></span>
+              </ActionLink>
             ))}
           </div>
+          <a className="text-link category-other" href={postUrl}>{copy.categories.promptCta} <UiIcon name="arrow" /></a>
         </section>
 
         <section className="section control-section">
           <div className="section-heading compact-heading light-heading">
-            <p className="section-eyebrow">{copy.control.eyebrow}</p>
             <h2>{copy.control.title}</h2>
             <p>{copy.control.body}</p>
           </div>
           <div className="control-grid">
             {copy.control.features.map((feature, index) => (
               <article className={`control-card control-card-${index + 1}`} key={feature.label}>
-                <span>{feature.label}</span><h3>{feature.title}</h3><p>{feature.body}</p>
-                <div className={`control-visual control-visual-${index + 1}`} aria-hidden="true">
-                  {index === 0 && <><i /><b>{copy.control.visuals[index].primary}</b><small>{copy.control.visuals[index].secondary}</small><em>{copy.control.visuals[index].badge}</em></>}
-                  {index === 1 && <><i /><b>{copy.control.visuals[index].primary}</b><small>{copy.control.visuals[index].secondary}</small><em>{copy.control.visuals[index].badge}</em></>}
-                  {index === 2 && <><b>{copy.control.visuals[index].primary}</b><span>{copy.control.visuals[index].secondary}</span><small>{copy.control.visuals[index].badge}</small><i /></>}
+                <h3>{feature.title}</h3><p>{feature.body}</p>
+                <div className="control-visual" aria-hidden="true">
+                  <span className="control-visual-icon"><UiIcon name={(["cash", "pin", "clipboard"] as const)[index]} /></span>
+                  <div>
+                    <strong>{copy.control.visuals[index].primary}</strong>
+                    <small>{copy.control.visuals[index].secondary}</small>
+                    <span className="control-visual-status">
+                      <UiIcon name={(["lock", "clock", "shield"] as const)[index]} />{copy.control.visuals[index].badge}
+                    </span>
+                  </div>
                 </div>
               </article>
             ))}
@@ -121,17 +146,15 @@ export function MarketingPage({ copy }: { copy: MarketingContent }) {
         <section className="section provider-section" id="for-providers" aria-labelledby="provider-title">
           <ProviderPreview copy={copy.provider} />
           <div className="provider-copy">
-            <p className="section-eyebrow">{copy.provider.eyebrow}</p>
             <h2 id="provider-title">{copy.provider.title}</h2>
             <p>{copy.provider.body}</p>
-            <ul>{copy.provider.points.map((point) => <li key={point}>{point}</li>)}</ul>
-            <a className="button button-primary" href={providerUrl}>{copy.provider.cta} <span aria-hidden="true">→</span></a>
+            <ul>{copy.provider.points.map((point) => <li key={point}><UiIcon name="check" />{point}</li>)}</ul>
+            <ActionLink className="button button-primary" href={providerUrl}>{copy.provider.cta} <UiIcon name="arrow" /></ActionLink>
           </div>
         </section>
 
         <section className="section matching-section" id="matching" aria-labelledby="matching-title">
           <div className="matching-copy">
-            <p className="section-eyebrow">{copy.matching.eyebrow}</p>
             <h2 id="matching-title">{copy.matching.title}</h2>
             <p>{copy.matching.body}</p>
             <p className="matching-note">{copy.matching.note}</p>
@@ -139,16 +162,15 @@ export function MarketingPage({ copy }: { copy: MarketingContent }) {
           <div className="matching-system">
             <div className="matching-system-head"><span>{copy.matching.signalLabel}</span><strong>{copy.matching.signalCount}</strong></div>
             <ol className="matching-stages">
-              {copy.matching.stages.map((stage) => (
+              {copy.matching.stages.map((stage, index) => (
                 <li key={stage.number}>
-                  <span className="matching-stage-number">{stage.number}</span>
+                  <span className="matching-stage-icon"><UiIcon name={(["clipboard", "pin", "messages"] as const)[index]} /></span>
                   <div><small>{stage.label}</small><strong>{stage.title}</strong><p>{stage.body}</p></div>
-                  <i aria-hidden="true">✓</i>
                 </li>
               ))}
             </ol>
             <div className="matching-outcome">
-              <span className="matching-outcome-mark" aria-hidden="true">✓</span>
+              <span className="matching-outcome-mark"><UiIcon name="check" /></span>
               <div><small>{copy.matching.centreTop}</small><strong>{copy.matching.centreBottom}</strong></div>
             </div>
             <div className="matching-reason"><span>{copy.matching.reasonLabel}</span><p>{copy.matching.reason}</p></div>
@@ -169,8 +191,7 @@ export function MarketingPage({ copy }: { copy: MarketingContent }) {
               <li key={item.label}>
                 <article className="trust-card">
                   <span className="trust-icon" aria-hidden="true"><TrustIcon index={index} /></span>
-                  <div className="trust-card-copy"><small>{item.label}</small><h3>{item.title}</h3><p>{item.body}</p></div>
-                  <span className="trust-check" aria-hidden="true">✓</span>
+                  <div className="trust-card-copy"><h3>{item.title}</h3><p>{item.body}</p></div>
                 </article>
               </li>
             ))}
@@ -179,11 +200,11 @@ export function MarketingPage({ copy }: { copy: MarketingContent }) {
         </section>
 
         <section className="section faq-section">
-          <div className="faq-heading"><p className="section-eyebrow">{copy.faq.eyebrow}</p><h2>{copy.faq.title}</h2></div>
+          <div className="faq-heading"><h2>{copy.faq.title}</h2></div>
           <div className="faq-list">
             {copy.faq.items.map((item, index) => (
               <details key={item.question} open={index === 0}>
-                <summary>{item.question}<span aria-hidden="true">+</span></summary>
+                <summary>{item.question}<span className="faq-chevron"><UiIcon name="chevron" /></span></summary>
                 <p>{item.answer}</p>
               </details>
             ))}
@@ -194,8 +215,8 @@ export function MarketingPage({ copy }: { copy: MarketingContent }) {
           <div className="closing-mark" aria-hidden="true"><Image src="/brand/apnatask-mark.svg" alt="" width={82} height={82} /></div>
           <p>{copy.close.line}</p><h2>{copy.close.title}</h2><span>{copy.close.body}</span>
           <div className="closing-actions">
-            <a className="button button-warm" href={customerUrl}>{copy.close.customerCta}</a>
-            <a className="button button-outline-light" href={providerUrl}>{copy.close.providerCta}</a>
+            <ActionLink className="button button-warm" href={postUrl}>{copy.close.customerCta}</ActionLink>
+            <ActionLink className="button button-outline-light" href={providerUrl}>{copy.close.providerCta}</ActionLink>
           </div>
         </section>
       </main>

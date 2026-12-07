@@ -23,38 +23,27 @@ export type MarketingContent = {
   skip: string;
   nav: { how: string; trust: string; providers: string; open: string };
   hero: {
-    eyebrow: string;
-    lines: string[];
-    body: string;
-    customerCta: string;
-    providerCta: string;
-    trust: string[];
-  };
-  preview: {
-    label: string;
-    map: string;
-    prompt: string;
-    task: string;
-    detail: string;
-    action: string;
-    offer: string;
-    price: string;
-    reviewed: string;
-  };
-  promise: { line: string; points: string[] };
-  how: { eyebrow: string; title: string; body: string; steps: Step[]; cta: string };
-  categories: {
-    eyebrow: string;
+    location: string;
     title: string;
     body: string;
-    promptLabel: string;
-    promptExample: string;
+    customerCta: string;
+    browseCta: string;
+    servicesLabel: string;
+    trust: string[];
+    photoAlt: string;
+    exampleLabel: string;
+    exampleTask: string;
+    exampleOffers: { price: string; arrival: string }[];
+  };
+  how: { title: string; body: string; steps: Step[]; cta: string };
+  categories: {
+    title: string;
+    body: string;
     promptCta: string;
     items: Category[];
   };
-  control: { eyebrow: string; title: string; body: string; features: Feature[]; visuals: { primary: string; secondary: string; badge: string }[] };
+  control: { title: string; body: string; features: Feature[]; visuals: { primary: string; secondary: string; badge: string }[] };
   provider: {
-    eyebrow: string;
     title: string;
     body: string;
     points: string[];
@@ -80,7 +69,6 @@ export type MarketingContent = {
     previewAria: string;
   };
   matching: {
-    eyebrow: string;
     title: string;
     body: string;
     factors: string[];
@@ -94,7 +82,7 @@ export type MarketingContent = {
     reason: string;
   };
   trust: { eyebrow: string; commitment: string; title: string; body: string; items: Feature[]; note: string };
-  faq: { eyebrow: string; title: string; items: Faq[] };
+  faq: { title: string; items: Faq[] };
   close: { line: string; title: string; body: string; customerCta: string; providerCta: string };
   footer: {
     product: string;
@@ -142,40 +130,29 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
     skip: "Skip to content",
     nav: { how: "How it works", trust: "Trust & privacy", providers: "For providers", open: "Open ApnaTask" },
     hero: {
-      eyebrow: "Designed for local work in Pakistan",
-      lines: ["Local help.", "Clear choice.", "Work done."],
-      body: "Post your task, receive private offers from relevant nearby providers, and choose the right person for the job.",
+      location: "Lahore, Pakistan",
+      title: "Get quotes for home services.",
+      body: "Describe the job. Nearby providers send private offers, and you choose who to hire.",
       customerCta: "Post a task",
-      providerCta: "Become a provider",
-      trust: ["Exact address stays private", "Compare offers yourself", "Cash after work"],
-    },
-    preview: {
-      label: "Product preview · illustrative data",
-      map: "Nearby help by category",
-      prompt: "WHAT NEEDS FIXING?",
-      task: "AC is leaking water",
-      detail: "AC repair · Today",
-      action: "Continue task",
-      offer: "Private offer",
-      price: "Rs 2,500 · 35 min",
-      reviewed: "KYC-reviewed provider",
-    },
-    promise: {
-      line: "Kaam ka sahi match.",
-      points: ["Private until you choose", "Relevant nearby providers", "You decide who gets the job"],
+      browseCta: "Browse services",
+      servicesLabel: "Start with a service",
+      trust: ["Offers stay private", "Exact address shared after selection", "Cash after work"],
+      photoAlt: "Water running from a kitchen tap as someone washes their hands",
+      exampleLabel: "Example quotes",
+      exampleTask: "Kitchen tap keeps dripping",
+      exampleOffers: [{ price: "Rs 2,300", arrival: "About 1 hr" }, { price: "Rs 2,600", arrival: "About 30 min" }],
     },
     how: {
-      eyebrow: "One clear path",
-      title: "From a problem at home to the right person for it.",
-      body: "No public phone number, no long quote form, and no guessing who is available.",
+      title: "How booking works",
+      body: "Tell nearby providers what you need, then compare their offers before booking.",
       steps: [
         {
           number: "01",
           stage: "Describe",
-          title: "Show what happened",
-          body: "Type the problem or add photos. Review the details before anything is posted.",
+          title: "Describe the job",
+          body: "Say what needs doing. Add a photo if it helps explain the job.",
           visualPrimary: "AC is leaking water",
-          visualSecondary: "AC repair suggested",
+          visualSecondary: "AC repair",
         },
         {
           number: "02",
@@ -188,8 +165,8 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
         {
           number: "03",
           stage: "Choose",
-          title: "Compare private offers",
-          body: "See prices, arrival estimates, experience, verified-work reviews, and clear match reasons.",
+          title: "Choose a provider",
+          body: "Compare prices, arrival estimates, work included, and reviews before you choose.",
           visualPrimary: "Rs 2,500 · 35 min",
           visualSecondary: "Every offer stays comparable",
         },
@@ -197,16 +174,12 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
       cta: "Describe your task",
     },
     categories: {
-      eyebrow: "Everyday home services",
-      title: "Choose a service—or just describe the problem.",
-      body: "Start however feels easiest. ApnaTask helps shape the details before anything is posted.",
-      promptLabel: "Not sure which service fits?",
-      promptExample: "Describe it naturally — for example, “AC is dripping water.”",
-      promptCta: "Describe the problem",
+      title: "What do you need help with?",
+      body: "Pick a service to start a task.",
+      promptCta: "Describe another job",
       items: categories,
     },
     control: {
-      eyebrow: "Your task, your call",
       title: "Useful signals without taking the choice away.",
       body: "ApnaTask helps you compare. It does not hide offers or make the final decision for you.",
       features: [
@@ -221,7 +194,6 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
       ],
     },
     provider: {
-      eyebrow: "Built for skilled providers too",
       title: "Relevant nearby work. A quick way to offer.",
       body: "Approved providers set their categories, location, service radius, and availability. The opportunity feed starts with work that fits.",
       points: ["Approximate task location before selection", "Fast price and arrival-time offer", "Clear match reason and bid fee", "No hidden penalty for declining irrelevant work"],
@@ -247,7 +219,6 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
       previewAria: "Illustrative provider opportunity",
     },
     matching: {
-      eyebrow: "Relevant, not random",
       title: "Relevant first. Fair over time.",
       body: "Eligible tasks are matched using location, approved skills, availability, freshness, urgency, provider reliability, response saturation, and fair exposure.",
       factors: ["Category fit", "Distance", "Availability", "Freshness", "Reliability", "Fair exposure"],
@@ -278,7 +249,6 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
       note: "ApnaTask is not an emergency service. For immediate safety, medical, fire, gas, or electrical danger, contact the appropriate emergency service directly.",
     },
     faq: {
-      eyebrow: "Straight answers",
       title: "Before you post or offer.",
       items: [
         { question: "How does ApnaTask work?", answer: "A customer posts a task. Relevant nearby providers can send private offers. The customer compares the available options and selects one provider." },
@@ -312,40 +282,29 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
     skip: "Content par jayein",
     nav: { how: "Kaise kaam karta hai", trust: "Trust aur privacy", providers: "Providers ke liye", open: "ApnaTask kholein" },
     hero: {
-      eyebrow: "Pakistan ke local kaam ke liye design kiya gaya",
-      lines: ["Kaam post karein.", "Offers compare karein.", "Bharosay se choose karein."],
-      body: "Apna task share karein, qareebi relevant providers se private offers lein, aur jo aap ko theek lage usay select karein.",
+      location: "Lahore, Pakistan",
+      title: "Ghar ke kaam ke liye offers lein.",
+      body: "Batayein kya kaam karwana hai. Qareebi providers private offers bhejte hain aur aap khud provider chunte hain.",
       customerCta: "Task post karein",
-      providerCta: "Provider banein",
-      trust: ["Exact address private rehta hai", "Offers khud compare karein", "Payment kaam ke baad cash"],
-    },
-    preview: {
-      label: "Product preview · misaali data",
-      map: "Category ke mutabiq qareebi help",
-      prompt: "KYA THEEK KARWANA HAI?",
-      task: "AC se pani leak ho raha hai",
-      detail: "AC repair · Aaj",
-      action: "Task jari rakhein",
-      offer: "Private offer",
-      price: "Rs 2,500 · 35 min",
-      reviewed: "KYC-reviewed provider",
-    },
-    promise: {
-      line: "Kaam ka sahi match.",
-      points: ["Choose karne tak private", "Relevant qareebi providers", "Job kisay mile, faisla aap ka"],
+      browseCta: "Services dekhein",
+      servicesLabel: "Service se shuru karein",
+      trust: ["Offers private rehti hain", "Poora pata provider chunne ke baad share hoga", "Kaam ke baad cash dein"],
+      photoAlt: "Kitchen ke nal ke neeche haath dhoye ja rahe hain",
+      exampleLabel: "Offers ki misaal",
+      exampleTask: "Kitchen ka nal tapak raha hai",
+      exampleOffers: [{ price: "Rs 2,300", arrival: "Taqreeban 1 ghanta" }, { price: "Rs 2,600", arrival: "Taqreeban 30 min" }],
     },
     how: {
-      eyebrow: "Ek seedha tareeqa",
-      title: "Ghar ke maslay se us ke liye sahi insaan tak.",
-      body: "Na public phone number, na lamba quote form, aur na yeh guess ke kaun available hai.",
+      title: "Booking ka tareeqa",
+      body: "Qareebi providers ko kaam batayein, phir booking se pehle unki offers compare karein.",
       steps: [
         {
           number: "01",
           stage: "Batayein",
-          title: "Masla dikhayein",
-          body: "Masla type karein ya photos add karein. Post hone se pehle details review karein.",
+          title: "Kaam batayein",
+          body: "Batayein kya kaam karwana hai. Zaroorat ho toh photo bhi lagayein.",
           visualPrimary: "AC se pani leak ho raha hai",
-          visualSecondary: "AC repair suggest hua",
+          visualSecondary: "AC repair",
         },
         {
           number: "02",
@@ -358,8 +317,8 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
         {
           number: "03",
           stage: "Choose",
-          title: "Private offers compare karein",
-          body: "Price, arrival estimate, experience, verified-work reviews aur clear match reasons dekhein.",
+          title: "Provider chunein",
+          body: "Chunne se pehle qeemat, aanay ka waqt, kaam ki tafseel aur reviews compare karein.",
           visualPrimary: "Rs 2,500 · 35 min",
           visualSecondary: "Har offer asani se compare karein",
         },
@@ -367,16 +326,12 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
       cta: "Apna task batayein",
     },
     categories: {
-      eyebrow: "Rozmarra home services",
-      title: "Service choose karein — ya bas masla bata dein.",
-      body: "Jis tareeqay se asaan lage shuru karein. Post hone se pehle ApnaTask details set karne mein madad karta hai.",
-      promptLabel: "Samajh nahi aa raha kaunsi service chahiye?",
-      promptExample: "Seedhay alfaaz mein batayein — jaise, “AC se pani gir raha hai.”",
-      promptCta: "Masla batayein",
+      title: "Kis kaam mein madad chahiye?",
+      body: "Task shuru karne ke liye service chunein.",
+      promptCta: "Koi aur kaam batayein",
       items: romanCategories,
     },
     control: {
-      eyebrow: "Task aap ka, choice aap ki",
       title: "Useful maloomat, lekin final faisla aap ka.",
       body: "ApnaTask compare karne mein madad karta hai. Offers hide nahi karta aur aap ki jagah provider choose nahi karta.",
       features: [
@@ -391,7 +346,6 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
       ],
     },
     provider: {
-      eyebrow: "Skilled providers ke liye bhi",
       title: "Relevant qareebi kaam. Offer ka tez tareeqa.",
       body: "Approved providers apni categories, location, service radius aur availability set karte hain. Feed un tasks se shuru hoti hai jo fit hon.",
       points: ["Selection se pehle approximate task location", "Tez price aur arrival-time offer", "Clear match reason aur bid fee", "Irrelevant kaam decline karne par hidden penalty nahi"],
@@ -417,7 +371,6 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
       previewAria: "Provider opportunity ka misaali preview",
     },
     matching: {
-      eyebrow: "Relevant, random nahi",
       title: "Relevant tasks pehle, mauqay fair.",
       body: "Eligible tasks ko location, approved skills, availability, freshness, urgency, provider reliability, response saturation aur fair exposure se match kiya jata hai.",
       factors: ["Category fit", "Distance", "Availability", "Freshness", "Reliability", "Fair exposure"],
@@ -448,7 +401,6 @@ export const marketingContent: Record<MarketingLocale, MarketingContent> = {
       note: "ApnaTask emergency service nahi hai. Safety, medical, fire, gas ya electrical danger mein relevant emergency service se foran direct contact karein.",
     },
     faq: {
-      eyebrow: "Seedhay jawab",
       title: "Task post ya offer karne se pehle.",
       items: [
         { question: "ApnaTask kaise kaam karta hai?", answer: "Customer task post karta hai. Qareebi relevant providers private offers bhejte hain. Customer offers compare karke ek provider select karta hai." },

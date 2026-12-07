@@ -41,8 +41,8 @@ for (const route of routes) await fetchText(route);
 
 const english = await fetchText("/");
 assert(english.text.includes('<html lang="en-PK" dir="ltr">'), "English document language is missing");
-assert(english.text.includes("Local help."), "English hero is missing from server HTML");
-const expectedCustomerLink = appIsLive ? `${expectedAppOrigin}/?intent=customer` : "/coming-soon?intent=customer";
+assert(english.text.includes("Get quotes for home services."), "English hero is missing from server HTML");
+const expectedCustomerLink = appIsLive ? `${expectedAppOrigin}/?intent=post` : "/coming-soon?intent=customer";
 const expectedProviderLink = appIsLive ? `${expectedAppOrigin}/?intent=provider` : "/coming-soon?intent=provider";
 assert(english.text.includes(expectedCustomerLink), "Customer app intent link is missing");
 assert(english.text.includes(expectedProviderLink), "Provider app intent link is missing");
@@ -58,7 +58,7 @@ assert(english.response.headers.get("x-content-type-options") === "nosniff", "X-
 
 const roman = await fetchText("/roman-urdu");
 assert(roman.text.includes('<html lang="ur-Latn-PK" dir="ltr">'), "Roman Urdu document language is missing");
-assert(roman.text.includes("Kaam post karein."), "Roman Urdu hero is missing from server HTML");
+assert(roman.text.includes("Ghar ke kaam ke liye offers lein."), "Roman Urdu hero is missing from server HTML");
 assert(!/[\u0600-\u06ff]/u.test(roman.text), "Roman Urdu route contains Arabic-script Urdu text");
 assert(roman.text.includes(`rel="canonical" href="${expectedSiteOrigin}/roman-urdu"`), "Roman Urdu canonical is missing");
 if (!appIsLive) {

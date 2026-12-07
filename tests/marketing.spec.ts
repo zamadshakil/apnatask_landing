@@ -12,9 +12,13 @@ async function expectNoSeriousAccessibilityViolations(page: Page) {
 test("English journey is crawlable, operable, and correctly linked", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("ApnaTask | Kaam ka sahi match");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Local help");
-  await expect(page.getByRole("link", { name: "Post a task", exact: true })).toHaveAttribute("href", appIsLive ? `${expectedAppOrigin}/?intent=customer` : "/coming-soon?intent=customer");
-  await expect(page.getByRole("link", { name: "Become a provider", exact: true })).toHaveAttribute("href", appIsLive ? `${expectedAppOrigin}/?intent=provider` : "/coming-soon?intent=provider");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Get quotes for home services");
+  await expect(page.getByRole("link", { name: "Post a task", exact: true })).toHaveAttribute("href", appIsLive ? `${expectedAppOrigin}/?intent=post` : "/coming-soon?intent=customer");
+  await expect(page.getByRole("link", { name: "Apply as a provider", exact: true })).toHaveAttribute("href", appIsLive ? `${expectedAppOrigin}/?intent=provider` : "/coming-soon?intent=provider");
+  const acTarget = appIsLive ? `${expectedAppOrigin}/?intent=post&service=ac-repair` : "/coming-soon?intent=customer";
+  await expect(page.getByRole("list", { name: "Start with a service" }).getByRole("link", { name: "AC repair" })).toHaveAttribute("href", acTarget);
+  await expect(page.locator("#services").getByRole("link", { name: /AC repair/ })).toHaveAttribute("href", acTarget);
+  await expect(page.getByRole("list", { name: "Example quotes" }).getByRole("listitem")).toHaveCount(2);
   await expect(page.locator("html")).toHaveAttribute("lang", "en-PK");
   expect(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth)).toBe(true);
 
@@ -26,7 +30,7 @@ test("language switch reaches a complete Roman Urdu document", async ({ page }) 
   await page.getByRole("link", { name: "Roman Urdu" }).first().click();
   await expect(page).toHaveURL(/\/roman-urdu$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ur-Latn-PK");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Kaam post karein");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Ghar ke kaam ke liye offers lein");
   expect(await page.locator("body").innerText()).not.toMatch(/[\u0600-\u06ff]/u);
   expect(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth)).toBe(true);
   await expectNoSeriousAccessibilityViolations(page);
@@ -64,7 +68,7 @@ test("redesigned marketplace sections preserve meaning, hierarchy, and honest sa
 
   await expect(page.locator("#how-it-works ol.steps-grid > li")).toHaveCount(3);
   await expect(page.locator("#services .category-card")).toHaveCount(7);
-  await expect(page.locator("#services .category-card svg")).toHaveCount(7);
+  await expect(page.locator("#services .category-glyph svg")).toHaveCount(7);
   await expect(page.locator("#for-providers figcaption")).toContainText("sample task, not live activity");
   await expect(page.locator("#matching ol.matching-stages > li")).toHaveCount(3);
   await expect(page.locator("#matching ul.matching-factor-list > li")).toHaveCount(6);

@@ -1,3 +1,4 @@
+import { ActionLink } from "./ActionLink";
 import { BrandLogo } from "@/components/BrandLogo";
 import type { InfoPageCopy, InfoSlug } from "@/content/infoPages";
 import type { MarketingLocale } from "@/content/marketing";
@@ -13,7 +14,7 @@ export function InfoPage({ copy, locale, slug }: { copy: InfoPageCopy; locale: M
         <BrandLogo homeHref={home} homeLabel={homeLabel} />
         <nav className="header-nav" aria-label={locale === "en" ? "Page navigation" : "Page navigation aur language"}>
           <a className="language-link" href={alternate}>{copy.alternate}</a>
-          <a className="button button-small button-dark" href={home}>{copy.back}</a>
+          <ActionLink className="button button-small button-dark" href={home}>{copy.back}</ActionLink>
         </nav>
       </header>
       <main className="info-main" id="content">
@@ -33,9 +34,9 @@ export function InfoPage({ copy, locale, slug }: { copy: InfoPageCopy; locale: M
           ))}
           {(slug === "support" || slug === "privacy" || slug === "account-deletion") && (
             <div className="contact-actions" aria-label={locale === "en" ? "Email contacts" : "Email rabta"}>
-              <a className="button button-primary" href={`mailto:${slug === "support" ? "support" : "privacy"}@apnatask.pk`}>
+              <ActionLink className="button button-primary" href={`mailto:${slug === "support" ? "support" : "privacy"}@apnatask.pk`}>
                 {locale === "en" ? "Email ApnaTask" : "ApnaTask ko email karein"}
-              </a>
+              </ActionLink>
             </div>
           )}
         </div>

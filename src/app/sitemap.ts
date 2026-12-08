@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { legalApproved, siteUrl } from "@/lib/site";
 import { infoPages, type InfoSlug } from "@/content/infoPages";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const contentRoutes: InfoSlug[] = ["safety", "support", "privacy", "terms", "account-deletion"];
   const legalRoutes = new Set<InfoSlug>(["privacy", "terms", "account-deletion"]);

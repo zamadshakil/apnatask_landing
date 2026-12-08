@@ -1,10 +1,12 @@
 import type { NextConfig } from "next";
 
+const staticExport = process.env.APNATASK_STATIC_EXPORT === "1";
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   experimental: { globalNotFound: true },
-  async headers() {
+  ...(staticExport ? { output: "export", images: { unoptimized: true } } : { async headers() {
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "DENY" },
@@ -23,7 +25,7 @@ const nextConfig: NextConfig = {
       );
     }
     return [{ source: "/(.*)", headers: securityHeaders }];
-  },
+  } }),
 };
 
 export default nextConfig;

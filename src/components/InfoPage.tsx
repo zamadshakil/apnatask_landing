@@ -2,6 +2,7 @@ import { ActionLink } from "./ActionLink";
 import { BrandLogo } from "@/components/BrandLogo";
 import type { InfoPageCopy, InfoSlug } from "@/content/infoPages";
 import type { MarketingLocale } from "@/content/marketing";
+import { contactEmail } from "@/lib/contact";
 
 export function InfoPage({ copy, locale, slug }: { copy: InfoPageCopy; locale: MarketingLocale; slug: InfoSlug }) {
   const home = locale === "en" ? "/" : "/roman-urdu";
@@ -34,7 +35,7 @@ export function InfoPage({ copy, locale, slug }: { copy: InfoPageCopy; locale: M
           ))}
           {(slug === "support" || slug === "privacy" || slug === "account-deletion") && (
             <div className="contact-actions" aria-label={locale === "en" ? "Email contacts" : "Email rabta"}>
-              <ActionLink className="button button-primary" href={`mailto:${slug === "support" ? "support" : "privacy"}@apnatask.pk`}>
+              <ActionLink className="button button-primary" href={`mailto:${contactEmail}`}>
                 {locale === "en" ? "Email ApnaTask" : "ApnaTask ko email karein"}
               </ActionLink>
             </div>
